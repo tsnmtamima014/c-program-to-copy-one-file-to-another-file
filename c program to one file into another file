@@ -1,0 +1,19 @@
+#include <stdio.h>
+#include <stdlib.h>
+int copy_file(const char *source_path, const char *dest_path) {
+    FILE *source_file, *dest_file;
+    int ch;
+    long bytes_copied = 0;
+    source_file = fopen(source_path, "r");
+    if (source_file == NULL) {
+        perror("Error opening source file");
+        return 1;
+    }
+    dest_file = fopen(dest_path, "w");
+    if (dest_file == NULL) {
+        perror("Error opening destination file");
+        fclose(source_file); 
+        return 2;
+    }
+
+    printf("Copying from '%s' to '%s'...\n",
